@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Week 13 – Products CRUD (from Week12)</title>
+  </head>
+  <body>
+    <h1>Week 13 – Products CRUD (ต่อจาก Week12)</h1>
+
+    <section>
+      <h2>All Products</h2>
+      <button id="btnGet">Load Products</button>
+      <ul id="productList"></ul>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>Add Product</h2>
+      <input id="newTitle" placeholder="Title" />
+      <input id="newPrice" placeholder="Price" type="number" />
+      <button id="btnPost">Add</button>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>Update Product</h2>
+      <input id="editId" placeholder="ID" type="number" />
+      <input id="editTitle" placeholder="New title" />
+      <input id="editPrice" placeholder="New price" type="number" />
+      <button id="btnPut">Update</button>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>Delete Product</h2>
+      <input id="deleteId" placeholder="ID" type="number" />
+      <button id="btnDelete">Delete</button>
+    </section>
+
+    <script type="module" src="./src/products.js"></script>
+  </body>
+</html>

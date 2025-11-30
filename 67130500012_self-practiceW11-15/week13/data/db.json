@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice Custom",
+      "email": "alice.custom@example.com"
+    },
+    {
+      "id": 2,
+      "name": "Bob Custom",
+      "email": "bob.custom@example.com"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "First custom post"
+    },
+    {
+      "id": 2,
+      "title": "Learning fetch with Vite"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "title": "Notebook",
+      "price": 45
+    },
+    {
+      "id": 2,
+      "title": "Pen",
+      "price": 10
+    }
+  ]
+}

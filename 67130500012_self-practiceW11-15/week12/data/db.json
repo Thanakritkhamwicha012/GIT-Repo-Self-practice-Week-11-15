@@ -1,0 +1,45 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice Custom",
+      "email": "alice.custom@example.com"
+    },
+    {
+      "id": 2,
+      "name": "Bob Custom",
+      "email": "bob.custom@example.com"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "First custom post"
+    },
+    {
+      "id": 2,
+      "title": "Learning fetch with Vite"
+    },
+    {
+      "id": 3,
+      "title": "JSON Server demo data"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "title": "Mechanical Keyboard",
+      "price": 2490
+    },
+    {
+      "id": 2,
+      "title": "Gaming Mouse",
+      "price": 1290
+    },
+    {
+      "id": 3,
+      "title": "Webcam HD",
+      "price": 1890
+    }
+  ]
+}

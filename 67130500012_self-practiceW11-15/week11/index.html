@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week11 – Self Practice (Custom)</title>
+
+  <style>
+    .box {
+      width: 300px;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      background: #f5f5f5;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .bar-container {
+      width: 300px;
+      height: 12px;
+      background: #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .bar-fill {
+      width: 0%;
+      height: 100%;
+      transition: width .25s, background-color .25s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Subtitle Live Preview</h2>
+  <input type="text" id="subtitleInput" placeholder="Type your subtitle...">
+  <div id="subtitleBox" class="box">Waiting for subtitle...</div>
+
+  <h2 style="margin-top: 25px;">Password Safety Analyzer</h2>
+  <input type="password" id="pwdInput" placeholder="Enter password">
+
+  <div class="bar-container">
+    <div id="pwdBar" class="bar-fill"></div>
+  </div>
+
+  <p id="pwdText" style="font-weight: bold;">Safety Level: -</p>
+
+  <script src="main.js"></script>
+
+</body>
+</html>

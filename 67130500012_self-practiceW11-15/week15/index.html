@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Week 15 · Time & Theme Playground (Custom)</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --text: #222;
+      --card: #ffffff;
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    .note {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      flex: 1 1 300px;
+      min-width: 0;
+    }
+    h2 {
+      margin: 0 0 4px 0;
+      font-size: 1.05rem;
+    }
+    .small {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 8px;
+    }
+    button {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: linear-gradient(#fff,#f2f2f2);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button + button {
+      margin-left: 4px;
+    }
+    select, input[type="text"], input[type="number"] {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+    ul {
+      padding-left: 1.1rem;
+      margin: 6px 0;
+    }
+    .mono {
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      background: #fafafa;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    /* themes */
+    body.theme-dark {
+      --bg: #101118;
+      --text: #f3f3f3;
+      --card: #1a1b21;
+    }
+    body.theme-ocean {
+      --bg: #e8f5ff;
+      --text: #123047;
+      --card: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Week 15 – Time & Theme Playground (เวอร์ชันของเรา)</h1>
+    <p class="note">หน้านี้รวมโจทย์ 5 อย่าง: timezone clock, stopwatch, theme toggle, fetch posts และ daily check-in เอาไว้ซ้อม DOM & logic แบบต่อเนื่องจากสัปดาห์ก่อน ๆ</p>
+
+    <div class="grid">
+
+      <!-- 1) Timezone Clock -->
+      <section class="card">
+        <h2>1) Timezone Clock</h2>
+        <p class="small">เลือกโซนเวลา แล้วจะแสดงเวลาปัจจุบันรูปแบบ YYYY-MM-DD HH:MM:SS อัปเดตทุกวินาที</p>
+        <label>
+          Timezone:
+          <select id="tzSelect">
+            <option value="Asia/Bangkok">Asia/Bangkok</option>
+            <option value="Europe/London">Europe/London</option>
+            <option value="America/New_York">America/New_York</option>
+            <option value="Asia/Tokyo">Asia/Tokyo</option>
+            <option value="UTC">UTC</option>
+          </select>
+        </label>
+        <div style="margin-top:8px;">
+          <div id="tzClock" class="mono">YYYY-MM-DD HH:MM:SS (TZ)</div>
+        </div>
+      </section>
+
+      <!-- 2) Stopwatch -->
+      <section class="card">
+        <h2>2) Stopwatch</h2>
+        <p class="small">จับเวลาแบบ MM:SS.mmm พร้อมปุ่ม Start / Stop / Lap / Reset และรายการ Lap</p>
+        <div id="stopwatch" class="mono">00:00.000</div>
+        <div style="margin-top:8px;">
+          <button id="swStart">Start</button>
+          <button id="swStop">Stop</button>
+          <button id="swLap">Lap</button>
+          <button id="swReset">Reset</button>
+        </div>
+        <h4 style="margin:8px 0 4px 0;">Laps</h4>
+        <ul id="laps"></ul>
+      </section>
+
+      <!-- 3) Theme Toggle -->
+      <section class="card">
+        <h2>3) Theme Toggle + localStorage</h2>
+        <p class="small">สลับธีมระหว่าง light / dark / ocean แล้วจำธีมที่เลือกไว้ใน localStorage</p>
+        <button id="themeToggle">เปลี่ยนธีม</button>
+        <span class="small">ธีมปัจจุบัน: <strong id="themeCurrent">light</strong></span>
+      </section>
+
+      <!-- 4) Fetch posts -->
+      <section class="card">
+        <h2>4) Fetch Posts</h2>
+        <p class="small">โหลดโพสต์ 10 อันจาก jsonplaceholder แล้วกดปุ่มดูรายละเอียด/ซ่อนรายละเอียดได้</p>
+        <button id="loadPosts">โหลดโพสต์</button>
+        <div id="postsStatus" class="small" style="margin-top:4px;"></div>
+        <ul id="postList"></ul>
+      </section>
+
+      <!-- 5) Daily Check-in -->
+      <section class="card">
+        <h2>5) Daily Check-in</h2>
+        <p class="small">กรอกชื่อแล้วเช็คอินเก็บไว้ตามวัน ห้ามชื่อซ้ำในวันเดียวกัน ใช้ localStorage ช่วยจำ</p>
+        <label>ชื่อ: <input id="checkinName" type="text" placeholder="พิมพ์ชื่อของคุณ" /></label>
+        <button id="btnCheckinNow">Check in</button>
+        <div style="margin-top:8px;">
+          <div>จำนวนเช็คอินวันนี้: <strong id="todayCount">0</strong></div>
+          <h4 style="margin:6px 0 4px 0;">รายการวันนี้</h4>
+          <ul id="todayList"></ul>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
